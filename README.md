@@ -65,11 +65,37 @@ dvc push
 Rollback and restoration:
 
 ```powershell
-git checkout <v1-commit>
-dvc checkout
-git checkout <v2-commit>
-dvc checkout
+git checkout v1
+.\\.venv\\Scripts\\python.exe -m dvc checkout
+git checkout v2
+.\\.venv\\Scripts\\python.exe -m dvc checkout
+git switch master
+.\\.venv\\Scripts\\python.exe -m dvc checkout
 ```
+
+Verified restoration results:
+
+- `v1` commit: `1b037fa`
+- v1 cleaned dataset SHA-256: `29c8c4bafa47abfef37dd7fad536829b48e389820047c1e69900a24ca12eae7c`
+- v1 model SHA-256: `2506e7599166a7b13f98341ad3f95f9346a71a51d0bd2bc4080941bb5e15eb20`
+- v1 configuration: `C=0.1`, `penalty=l2`, `solver=liblinear`, `class_weight=balanced`, `max_iter=2000`
+- `v2` commit: `a79f727`
+- v2 cleaned dataset SHA-256: `29c8c4bafa47abfef37dd7fad536829b48e389820047c1e69900a24ca12eae7c`
+- v2 model SHA-256: `4b411eee5ed788be9a582a406c058294afa9dfdd299ac36ee6a6713963df58bc`
+- v2 configuration: `C=2.0`, `penalty=l2`, `solver=liblinear`, `class_weight=None`, `max_iter=2000`
+- Final state restored to `master`, commit `87d55b2`, and `dvc status` reports "Data and pipelines are up to date."
+
+## MLflow server and registry
+
+The verified tracking server command is:
+
+```powershell
+.\.venv\Scripts\python.exe -m mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5000
+```
+
+The server responds with HTTP 200 at `http://127.0.0.1:5000`.
+The superior v1 run was registered as model
+`Heart_Disease_Logistic_Regression`, version `1`, with the `champion` alias.
 
 ## Version 2 change
 

@@ -13,6 +13,20 @@
 | DVC/Git versioning | `scripts/setup_versioning.ps1`, `.dvc/` |
 | Reproducible tests | `tests/test_project.py` |
 
+## Verification status
+
+- Unit tests: 4 passed.
+- Great Expectations: executed successfully for both versions.
+- v1 test metrics: accuracy 0.852459, precision 0.875, recall 0.848485,
+  F1 0.861538, ROC-AUC 0.910173.
+- v2 test metrics: accuracy 0.819672, precision 0.843750, recall 0.818182,
+  F1 0.830769, ROC-AUC 0.887446.
+- Superior model criterion: highest test F1, with ROC-AUC as tie-breaker.
+- Registered model: `Heart_Disease_Logistic_Regression` version 1.
+- Registry alias: `champion`.
+- MLflow server: verified at `http://127.0.0.1:5000`.
+- DVC rollback/restoration: v1, v2, and master verified.
+
 Engineered features:
 
 - `BP_Age_Ratio = trestbps / age`
