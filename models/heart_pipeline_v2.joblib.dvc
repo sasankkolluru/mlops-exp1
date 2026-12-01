@@ -1,0 +1,5 @@
+outs:
+- md5: 4287bbf32b40696b24a7670660486187
+  size: 5750
+  hash: md5
+  path: heart_pipeline_v2.joblib

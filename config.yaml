@@ -1,0 +1,26 @@
+random_state: 42
+test_size: 0.20
+cv_splits: 5
+selected_feature_count: 12
+target_column: target
+data:
+  raw_path: data/raw/heart.csv
+  cleaned_path: data/processed/heart_cleaned.csv
+  original_target_column: target
+  duplicate_action: drop
+model:
+  artifact_path: models/heart_pipeline.joblib
+  version: v1
+  max_iter: 2000
+  param_grid:
+    classifier__C: [0.01, 0.1, 1.0, 10.0]
+    classifier__penalty: [l1, l2]
+    classifier__solver: [liblinear]
+    classifier__class_weight: [null, balanced]
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  artifact_location: ./mlartifacts
+  experiment_name: Heart_Disease_Logistic_Regression
+api:
+  host: 127.0.0.1
+  port: 8000
