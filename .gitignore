@@ -10,5 +10,6 @@ mlruns/
 mlartifacts/
 artifacts/
 reports/
-data/processed/
 models/*.joblib
+dvc_storage/
+mlflow.db
